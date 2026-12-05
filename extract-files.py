@@ -25,7 +25,6 @@ namespace_imports = [
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'hardware/transsion',
-    'vendor/mediatek/ims',
 ]
 
 
@@ -37,10 +36,8 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'vendor/bin/factory': blob_fixup()
         .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so'),
-    'vendor/bin/hw/android.hardware.memtrack-service.mediatek': blob_fixup()
-        .replace_needed('android.hardware.memtrack-V1-ndk_platform.so', 'android.hardware.memtrack-V1-ndk.so'),
     'vendor/bin/hw/android.hardware.security.keymint-service.trustonic': blob_fixup()
-        .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk.so')
+        .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk_platform-v32.so')
         .replace_needed('android.hardware.security.sharedsecret-V1-ndk_platform.so', 'android.hardware.security.sharedsecret-V1-ndk.so')
         .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so'),
     (
@@ -53,15 +50,53 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/face.default.so',
     ): blob_fixup()
         .replace_needed('android.hardware.power-V1-ndk_platform.so', 'android.hardware.power-V1-ndk.so'),
-    'vendor/lib64/libkeystore-engine-wifi-hidl.so': blob_fixup()
-        .replace_needed('android.system.keystore2-V1-ndk_platform.so', 'android.system.keystore2-V1-ndk.so'),
     'vendor/lib64/mt6789/libeffect_hal.so': blob_fixup()
         .remove_needed('libc++_shared.so')
         .add_needed('libc++.so'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
-    'vendor/lib64/libnvram.so': blob_fixup()
+    (
+        'vendor/bin/STFlashTool',
+        'vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek',
+        'vendor/bin/hw/tranradionet',
+        'vendor/bin/hw/vendor.mediatek.hardware.tranHwInfo@1.0-service',
+        'vendor/bin/meta_tst',
+        'vendor/bin/nfcstackp-vendor',
+        'vendor/lib/libavservices_minijail_vendor.so',
+        'vendor/lib64/libavservices_minijail_vendor.so',
+        'vendor/lib/libnvram.so',
+        'vendor/lib64/libnvram.so',
+        'vendor/lib/libsysenv.so',
+        'vendor/lib64/libsysenv.so',
+    ): blob_fixup()
         .add_needed('libbase-v33.so'),
+    (
+        'vendor/lib64/mt6789/lib3a.ae.stat.so',
+        'vendor/lib64/mt6789/lib3a.flash.so',
+        'vendor/lib64/mt6789/lib3a.sensors.color.so',
+        'vendor/lib64/mt6789/lib3a.sensors.flicker.so',
+        'vendor/lib64/mt6789/libaaa_ltm.so',
+    ): blob_fixup()
+        .add_needed('liblog.so'),
+    'vendor/lib64/mt6789/libmnl.so': blob_fixup()
+        .add_needed('libcutils.so'),
+    'vendor/lib64/mt6789/libmorpho_video_stabilizer.so': blob_fixup()
+        .add_needed('libutils.so'),
+    (
+        'vendor/lib64/vendor.silead.hardware.fingerprintext@1.0-adapter-helper.so',
+        'vendor/lib64/vendor.silead.hardware.fingerprintext@1.0.so',
+    ): blob_fixup()
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
+    (
+        'vendor/lib/libnir_neon_driver_ndk.mtk.vndk.so',
+        'vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so',
+        'vendor/lib/libspeech_enh_lib.so',
+        'vendor/lib64/libspeech_enh_lib.so',
+        'vendor/lib64/hw/gf_fingerprint.default.so',
+        'vendor/lib64/hw/sensors.elliptic.so',
+        'vendor/lib64/libnotifyaudiohal.so',
+    ): blob_fixup()
+        .fix_soname(),
     (
         'vendor/bin/mnld',
         'vendor/lib/librgbwlightsensor.so',
@@ -88,6 +123,17 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/hwcomposer.mtk_fold.so',
     ): blob_fixup()
         .add_needed('libprocessgroup_shim.so'),
+    'vendor/etc/init/hw/init.mt6789.rc': blob_fixup()
+        .regex_replace(r'(?m)^(\s*)(tran_factory_reset\b.*)$', r'\1# \2'),
+    (
+        'vendor/etc/init/atcid.rc',
+        'vendor/etc/init/dmc_core.rc',
+        'vendor/etc/init/em_hidl_user.rc',
+        'vendor/etc/init/loghidlvendorservice.rc',
+        'vendor/etc/init/md_monitor.rc',
+        'vendor/etc/init/vendor.mediatek.hardware.aee@1.1-service.rc',
+    ): blob_fixup()
+        .regex_replace(r'(?m)^(\s*)(interface\s+vendor\.mediatek\.hardware\..*)$', r'\1# \2'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
