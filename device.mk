@@ -135,7 +135,8 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@4.0.vendor \
     libdrm.vendor \
     libbase-v33 \
-    libutils-v32
+    libutils-v32 \
+    libhidlbase-v32
 
 PRODUCT_PACKAGES += \
     libutilscallstack.vendor \
@@ -218,11 +219,13 @@ PRODUCT_PACKAGES += \
     libhwbinder.vendor \
     android.hidl.allocator@1.0.vendor
 
-# Keymaster/Keymint: provided by the stock vendor blobs (Trustonic TEE), no software keymaster
+# Keymaster/Keymint: Trustonic TEE stock binary + VNDK v32 RKP compat lib
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-V1-ndk_platform-v32
 
 # Light
 PRODUCT_PACKAGES += \
-    android.hardware.lights-service.mediatek
+    android.hardware.lights-service.transsion
 
 # Media (stock KJ7 media_codecs_c2 / media_profiles come from vendor/tecno/kj7)
 PRODUCT_PACKAGES += \
@@ -355,7 +358,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     hostapd \
-    libwifi-hal-wrapper \
+    libwifi-hal-wrapper
 
 PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.config@1.0.vendor \
@@ -364,6 +367,11 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     libnetutils.vendor
+
+# Memtrack & WLAN assistant (from hardware/mediatek)
+PRODUCT_PACKAGES += \
+    android.hardware.memtrack-service.mediatek \
+    wlan_assistant
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/tecno/kj7/kj7-vendor.mk)
