@@ -1,0 +1,22 @@
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.keymint-V1-ndk_platform-v32",
+    owner: "tecno",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/android.hardware.security.keymint-V1-ndk_platform-v32.so"],
+        },
+    },
+    shared_libs: [
+        "libbinder_ndk",
+        "android.hardware.security.secureclock-V1-ndk",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+}
