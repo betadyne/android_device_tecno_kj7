@@ -20,3 +20,57 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     vendor: true,
 }
+
+cc_prebuilt_library_shared {
+    name: "libalsautils-v31",
+    owner: "tecno",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: ["lib/libalsautils-v31.so"],
+        },
+        android_arm64: {
+            srcs: ["lib64/libalsautils-v31.so"],
+        },
+    },
+    shared_libs: [
+        "liblog",
+        "libcutils",
+        "libaudioutils",
+        "libtinyalsa",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    compile_multilib: "both",
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libwifi-hal-mtk",
+    owner: "tecno",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/libwifi-hal-mtk.so"],
+        },
+    },
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libnl",
+        "libutils",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+}

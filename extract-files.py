@@ -55,6 +55,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libc++.so'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
+    'vendor/bin/hw/android.hardware.wifi@1.0-service-lazy': blob_fixup()
+        .replace_needed('libwifi-hal.so', 'libwifi-hal-mtk.so'),
     (
         'vendor/bin/STFlashTool',
         'vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek',
@@ -112,6 +114,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq@2.15-impl.so',
     ): blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so')
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
     (
         'vendor/lib64/mt6789/libmtkcam_stdutils.so',
@@ -119,12 +122,38 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
     (
+        'vendor/lib/hw/audio.primary.mediatek.so',
+        'vendor/lib64/hw/audio.primary.mediatek.so',
+    ): blob_fixup()
+        .replace_needed('libalsautils.so', 'libalsautils-v31.so')
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    (
+        'vendor/bin/dconfig',
+        'vendor/lib/libpowerhal.so',
+        'vendor/lib64/libpowerhal.so',
+        'vendor/lib/librt_extamp_intf.so',
+        'vendor/lib64/librt_extamp_intf.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    (
         'vendor/lib64/hw/hwcomposer.mtk_common.so',
         'vendor/lib64/hw/hwcomposer.mtk_fold.so',
     ): blob_fixup()
         .add_needed('libprocessgroup_shim.so'),
     'vendor/etc/init/hw/init.mt6789.rc': blob_fixup()
-        .regex_replace(r'(?m)^(\s*)(tran_factory_reset\b.*)$', r'\1# \2'),
+        .regex_replace(r'(?m)^(\s*)(tran_factory_reset\b.*)$', r'\1# \2')
+        .regex_replace(
+            r'(?m)^(\s*write /proc/bootprof "INIT:early-init"\n)(?!\s*write /sys/module/musb_hdrc/parameters/kernel_init_done 1\n)',
+            r'\1    write /sys/module/musb_hdrc/parameters/kernel_init_done 1\n',
+        )
+        .regex_replace(
+            r'(?m)^(\s*write /proc/bootprof "INIT:post-fs-data"\n)(?!\s*mkdir /data/vendor/audiohal 0771 system audio\n)',
+            r'\1    mkdir /data/vendor/audiohal 0771 system audio\n',
+        )
+        .regex_replace(
+            r'(?m)^(\s*write /sys/devices/platform/boot_dramboost/dramboost/dramboost 0\n)(?!\s*setprop vendor\.powerhal\.init 1\n)',
+            r'\1    setprop vendor.powerhal.init 1\n',
+        ),
     (
         'vendor/etc/init/atcid.rc',
         'vendor/etc/init/dmc_core.rc',
