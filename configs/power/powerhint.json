@@ -5,21 +5,29 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "9999999",
+        "2000000",
+        "1900000",
         "1800000",
-        "1625000",
+        "1700000",
+        "1600000",
         "1500000",
         "1450000",
-        "1375000",
-        "1325000",
-        "1275000",
-        "1175000",
+        "1400000",
+        "1350000",
+        "1300000",
+        "1250000",
+        "1200000",
+        "1150000",
         "1100000",
         "1050000",
-        "999000",
+        "1000000",
         "950000",
         "900000",
         "850000",
-        "774000",
+        "800000",
+        "750000",
+        "700000",
+        "650000",
         "500000"
       ],
       "DefaultIndex": 0,
@@ -29,24 +37,32 @@
       "Name": "CPULittleClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
+        "2000000",
+        "1900000",
         "1800000",
-        "1625000",
+        "1700000",
+        "1600000",
         "1500000",
         "1450000",
-        "1375000",
-        "1325000",
-        "1275000",
-        "1175000",
+        "1400000",
+        "1350000",
+        "1300000",
+        "1250000",
+        "1200000",
+        "1150000",
         "1100000",
         "1050000",
-        "999000",
+        "1000000",
         "950000",
         "900000",
         "850000",
-        "774000",
-        "500000",
-        "9999999"
+        "800000",
+        "750000",
+        "700000",
+        "650000",
+        "500000"
       ],
+      "DefaultIndex": 23,
       "ResetOnInit": true
     },
     {
@@ -54,22 +70,22 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
       "Values": [
         "9999999",
+        "2200000",
+        "2100000",
         "2000000",
-        "1950000",
         "1900000",
-        "1850000",
         "1800000",
-        "1710000",
-        "1621000",
-        "1532000",
-        "1443000",
-        "1354000",
-        "1295000",
-        "1176000",
-        "1087000",
-        "998000",
-        "909000",
-        "850000"
+        "1700000",
+        "1600000",
+        "1500000",
+        "1400000",
+        "1300000",
+        "1200000",
+        "1100000",
+        "1000000",
+        "900000",
+        "800000",
+        "725000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -78,29 +94,29 @@
       "Name": "CPUBigClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
+        "2200000",
+        "2100000",
         "2000000",
-        "1950000",
         "1900000",
-        "1850000",
         "1800000",
-        "1710000",
-        "1621000",
-        "1532000",
-        "1443000",
-        "1354000",
-        "1295000",
-        "1176000",
-        "1087000",
-        "998000",
-        "909000",
-        "850000",
-        "9999999"
+        "1700000",
+        "1600000",
+        "1500000",
+        "1400000",
+        "1300000",
+        "1200000",
+        "1100000",
+        "1000000",
+        "900000",
+        "800000",
+        "725000"
       ],
+      "DefaultIndex": 15,
       "ResetOnInit": true
     },
     {
       "Name": "CPULittleClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us",
       "Values": [
         "20000",
         "5000",
@@ -112,7 +128,7 @@
     },
     {
       "Name": "CPUBigClusterDownRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us",
       "Values": [
         "20000",
         "5000",
@@ -124,7 +140,7 @@
     },
     {
       "Name": "CPULittleClusterUpRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us",
       "Values": [
         "20000",
         "5000",
@@ -136,7 +152,7 @@
     },
     {
       "Name": "CPUBigClusterUpRateLimitUs",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us",
       "Values": [
         "20000",
         "5000",
@@ -153,11 +169,25 @@
         "0-3",
         "0-7"
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GPUBoostOpp",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "44"
+      ],
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
       "Name": "GPUSchedMode",
-      "Path": "/sys/devices/platform/13040000.mali/js_ctx_scheduling_mode",
+      "Path": "/sys/devices/platform/soc/13000000.mali/js_ctx_scheduling_mode",
       "Values": [
         "0",
         "1"
@@ -167,7 +197,7 @@
     },
     {
       "Name": "GPUSchedPeriod",
-      "Path": "/sys/devices/platform/13040000.mali/js_scheduling_period",
+      "Path": "/sys/devices/platform/soc/13000000.mali/js_scheduling_period",
       "Values": [
         "100",
         "75",
@@ -180,74 +210,14 @@
     },
     {
       "Name": "GPUDVFSInterval",
-      "Path": "/sys/devices/platform/13040000.mali/dvfs_period",
+      "Path": "/sys/devices/platform/soc/13000000.mali/dvfs_period",
       "Values": [
         "100",
         "75",
         "50"
       ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "DRAMOppMin",
-      "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
-      "Values": [
-        "1",
-        "-1"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CCIFreqMode",
-      "Path": "/proc/cpufreq/cpufreq_cci_mode",
-      "Values": [
-        "0",
-        "1"
-      ],
       "DefaultIndex": 0,
       "ResetOnInit": true
-    },
-    {
-      "Name": "SchedBoost",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/sched_boost",
-      "Values": [
-        "0",
-        "1"
-      ],
-      "DefaultIndex": 1,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "UclampMin",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_uclamp_min",
-      "Values": [
-        "100",
-        "75",
-        "50",
-        "25",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "TAUclampMin",
-      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_uclamp_min",
-      "Values": [
-        "100",
-        "75",
-        "50",
-        "25",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "DoubleTapToWake",
-      "Path": "/sys/touchpanel/double_tap",
-      "Values": [
-        "1",
-        "0"
-      ]
     },
     {
       "Name": "PowerHALMainState",
@@ -288,31 +258,25 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 0,
-      "Value": "2000000"
+      "Value": "1800000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPULittleClusterMaxFreq",
       "Duration": 0,
-      "Value": "1800000"
+      "Value": "1600000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1000,
-      "Value": "1275000"
+      "Value": "1300000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 1000,
-      "Value": "1443000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CCIFreqMode",
-      "Duration": 1000,
-      "Value": "1"
+      "Value": "1400000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -339,34 +303,46 @@
       "Value": "2000"
     },
     {
-      "PowerHint": "INTERACTION",
-      "Node": "TAUclampMin",
-      "Duration": 0,
-      "Value": "25"
+      "PowerHint": "LAUNCH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 2500,
+      "Value": "1600000"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "TAUclampMin",
+      "Node": "CPUBigClusterMinFreq",
       "Duration": 2500,
-      "Value": "50"
+      "Value": "1800000"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "UclampMin",
+      "Node": "GPUBoostOpp",
       "Duration": 2500,
-      "Value": "100"
+      "Value": "10"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "DRAMOppMin",
+      "Node": "CPULittleClusterUpRateLimitUs",
       "Duration": 2500,
-      "Value": "1"
+      "Value": "500"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUBigClusterUpRateLimitUs",
+      "Duration": 2500,
+      "Value": "500"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "PowerHALRenderingState",
       "Duration": 0,
       "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUBoostOpp",
+      "Duration": 0,
+      "Value": "10"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -378,7 +354,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "75"
+      "Value": "50"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -408,17 +384,11 @@
       "PowerHint": "GAME",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "100"
+      "Value": "75"
     },
     {
       "PowerHint": "GAME",
       "Node": "GPUSchedMode",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "DOUBLE_TAP_TO_WAKE",
-      "Node": "DoubleTapToWake",
       "Duration": 0,
       "Value": "1"
     },
@@ -432,7 +402,7 @@
       "PowerHint": "DISPLAY_INACTIVE",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "850000"
+      "Value": "725000"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
@@ -463,17 +433,11 @@
       "Node": "RestrictedCpuset",
       "Duration": 0,
       "Value": "0-3"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "SchedBoost",
-      "Duration": 0,
-      "Value": "0"
     }
   ],
   "AdpfConfig": [
     {
-      "Name": "REFRESH_90FPS",
+      "Name": "REFRESH_120FPS",
       "PID_On": true,
       "PID_Po": 1.5,
       "PID_Pu": 0.5,
@@ -487,7 +451,7 @@
       "UclampMin_Init": 150,
       "UclampMin_LoadUp": 390,
       "UclampMin_LoadReset": 390,
-      "UclampMin_High": 390,
+      "UclampMin_High": 512,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 400,
       "UclampMax_EfficientOffset": 150,
@@ -499,11 +463,12 @@
       "StaleTimeFactor": 10.0,
       "GpuBoost": true,
       "HeuristicBoost_On": true,
-      "HBoostOnMissedCycles": 10,
-      "HBoostOffMaxAvgRatio": 4.5,
-      "HBoostOffMissedCycles": 6,
-      "HBoostPidPuFactor": 0.3,
-      "HBoostUclampMin": 637,
+      "HBoostModerateJankThreshold": 6,
+      "HBoostSevereJankThreshold": 10,
+      "HBoostSevereJankPidPu": 0.3,
+      "HBoostOffMaxAvgDurRatio": 4.5,
+      "HBoostUclampMinCeilingRange": [480, 640],
+      "HBoostUclampMinFloorRange": [180, 320],
       "JankCheckTimeFactor": 1.0,
       "LowFrameRateThreshold": 20,
       "MaxRecordsNum": 300
@@ -523,7 +488,7 @@
       "UclampMin_Init": 150,
       "UclampMin_LoadUp": 390,
       "UclampMin_LoadReset": 390,
-      "UclampMin_High": 390,
+      "UclampMin_High": 512,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 400,
       "UclampMax_EfficientOffset": 150,
@@ -535,11 +500,12 @@
       "StaleTimeFactor": 10.0,
       "GpuBoost": true,
       "HeuristicBoost_On": true,
-      "HBoostOnMissedCycles": 10,
-      "HBoostOffMaxAvgRatio": 5.0,
-      "HBoostOffMissedCycles": 6,
-      "HBoostPidPuFactor": 0.3,
-      "HBoostUclampMin": 637,
+      "HBoostModerateJankThreshold": 6,
+      "HBoostSevereJankThreshold": 10,
+      "HBoostSevereJankPidPu": 0.3,
+      "HBoostOffMaxAvgDurRatio": 5.0,
+      "HBoostUclampMinCeilingRange": [480, 640],
+      "HBoostUclampMinFloorRange": [180, 320],
       "JankCheckTimeFactor": 1.0,
       "LowFrameRateThreshold": 20,
       "MaxRecordsNum": 300
