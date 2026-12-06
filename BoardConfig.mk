@@ -118,6 +118,7 @@ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 # Prebuilt GKI kernel
 TARGET_NO_KERNEL_OVERRIDE := true
+TARGET_SHIPS_AXION_KERNEL_MODULES := false
 LOCAL_KERNEL := $(KERNEL_PATH)/Image.gz
 PRODUCT_COPY_FILES += $(LOCAL_KERNEL):kernel
 
