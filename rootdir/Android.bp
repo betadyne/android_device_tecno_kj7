@@ -10,11 +10,3 @@ prebuilt_etc {
     vendor: true,
     vendor_ramdisk_available: true,
 }
-
-prebuilt_etc {
-    name: "init.recovery.mt6789.rc",
-    src: "etc/init.recovery.mt6789.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-    recovery_available: true,
-}
