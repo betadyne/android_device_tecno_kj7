@@ -56,16 +56,16 @@ PRODUCT_PACKAGES += \
 
 # Audio
 PRODUCT_PACKAGES += \
-    android.hardware.audio@7.0-impl:32 \
-    android.hardware.audio.effect@7.0-impl:32 \
+    android.hardware.audio@7.0-impl \
+    android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service
 
 PRODUCT_PACKAGES += \
-    audio.bluetooth.default:32 \
-    audio.usb.default:32 \
+    audio.bluetooth.default \
+    audio.usb.default \
     audio.primary.default \
     audio.r_submix.default \
-    audio_policy.stub:32 \
+    audio_policy.stub \
     libopus.vendor \
     audioclient-types-aidl-cpp.vendor \
     libaudioroute.vendor \
@@ -74,6 +74,7 @@ PRODUCT_PACKAGES += \
     libbluetooth_audio_session \
     libaudiopreprocessing \
     libalsautils \
+    libalsautils-v31 \
     libdownmix \
     libeffectproxy \
     libnbaio_mono \
@@ -101,9 +102,9 @@ TARGET_EXCLUDES_AUDIOFX := true
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.audio-impl:32 \
-    android.hardware.bluetooth@1.1.vendor:32 \
-    libbluetooth_audio_session:32
+    android.hardware.bluetooth.audio-impl \
+    android.hardware.bluetooth@1.1.vendor \
+    libbluetooth_audio_session
 
 # Camera
 PRODUCT_PACKAGES += \
@@ -130,13 +131,13 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 
 # Display
 PRODUCT_PACKAGES += \
-
-PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer@2.3-service \
     android.hardware.graphics.allocator@4.0.vendor \
     libdrm.vendor \
     libbase-v33 \
     libutils-v32 \
-    libhidlbase-v32
+    libhidlbase-v32 \
+    libtinyxml2-v34
 
 PRODUCT_PACKAGES += \
     libutilscallstack.vendor \
@@ -203,11 +204,11 @@ PRODUCT_PACKAGES += \
     com.android.nfc_extras \
     Tag
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/android.hardware.nfc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/android.hardware.nfc.hce.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/android.hardware.nfc.hcef.xml \
-    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/android.hardware.nfc.uicc.xml \
-    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_nfc/com.android.nfc_extras.xml
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
+    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml \
+    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml
 # Secure Element
 PRODUCT_PACKAGES += \
     android.hardware.secure_element@1.2.vendor
@@ -321,8 +322,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.mt6789
 
-PRODUCT_PACKAGES += \
-    init.recovery.mt6789.rc
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6789:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6789 \
+    $(LOCAL_PATH)/rootdir/etc/init.recovery.mt6789.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6789.rc
 
 # Sensors: stock multihal-mediatek HAL (sensors 2.0) + init.sensor_2_0.rc + hals.conf come from the stock vendor blobs
 
@@ -348,7 +350,8 @@ PRODUCT_COPY_FILES += \
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \
-    android.hardware.usb.gadget-service.mediatek
+    android.hardware.usb.gadget-service.mediatek \
+    init.mt6789.usb.rc
 
 # Vibrator
 PRODUCT_PACKAGES += \
@@ -358,7 +361,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     hostapd \
-    libwifi-hal-wrapper
+    libwifi-hal-mtk
 
 PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.config@1.0.vendor \

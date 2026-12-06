@@ -91,7 +91,6 @@ vendor/bin/netdc
 vendor/bin/nfcstackp-vendor
 vendor/bin/nvram_daemon
 vendor/bin/paytrigger_test
-vendor/bin/pnpmgr
 vendor/bin/rcs_volte_stack
 vendor/bin/rt5512_calibration
 vendor/bin/smartcharging
@@ -129,12 +128,8 @@ vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-mediatek
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine
 vendor/bin/hw/android.hardware.gnss-service.mediatek
-vendor/bin/hw/android.hardware.graphics.composer@2.1-service;MAKE_COPY_RULE_ONLY
-vendor/bin/hw/android.hardware.graphics.composer@2.3-service;MAKE_COPY_RULE_ONLY
-vendor/bin/hw/android.hardware.graphics.composer@2.4-service;MAKE_COPY_RULE_ONLY
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
-vendor/bin/hw/android.hardware.media.omx@1.0-service;MAKE_COPY_RULE_ONLY
 vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
 vendor/bin/hw/android.hardware.nfc@1.2-service-st
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
@@ -1064,18 +1059,12 @@ vendor/etc/audio_param/preset_voice.bin
 vendor/etc/audio_param/preset_voip.bin
 
 # etc/init
-vendor/etc/init/aee_aedv64_v2.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-mediatek.rc
 vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
 vendor/etc/init/android.hardware.gnss-service.mediatek.rc
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
-vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.2-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.3-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.4-service.rc
 vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
-vendor/etc/init/android.hardware.media.omx@1.0-service.rc
 vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc
 vendor/etc/init/android.hardware.nfc@1.2-service-st.rc
 vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
@@ -1087,7 +1076,6 @@ vendor/etc/init/audiocmdservice_atci.rc
 vendor/etc/init/bootperf.rc
 vendor/etc/init/camerahalserver.rc
 vendor/etc/init/chg_sence_init.rc
-vendor/etc/init/chipinfo_init.rc
 vendor/etc/init/dmc_core.rc
 vendor/etc/init/dts.rc
 vendor/etc/init/eara-io-service.rc
@@ -1137,7 +1125,6 @@ vendor/etc/init/init.md_apps.rc
 vendor/etc/init/init.otg.rc
 vendor/etc/init/init.pnpmgr.fpsgo.boost.gki.rc
 vendor/etc/init/init.pnpmgr.fre.gki.rc
-vendor/etc/init/init.pnpmgr.gki.rc
 vendor/etc/init/init.pnpmgr_game_mode.gki.rc
 vendor/etc/init/init.pnpmgr_game_record.gki.rc
 vendor/etc/init/init.storage_feature_cloudctl.rc
@@ -1191,7 +1178,6 @@ vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
 vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-init.rc
 vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
 vendor/etc/init/vendor.mediatek.hardware.nwk_opt@1.0-service.rc
-vendor/etc/init/vendor.mediatek.hardware.paytrigger@1.0-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/etc/init/vendor.mediatek.hardware.tranHwInfo@1.0-service.rc
 vendor/etc/init/vendor.silead.hardware.fingerprintext@1.0-service.rc
@@ -1373,7 +1359,6 @@ vendor/etc/vintf/manifest/manifest_silead.xml
 vendor/etc/vintf/manifest/manifest_storage.xml
 vendor/etc/vintf/manifest/manifest_tneengine.xml
 vendor/etc/vintf/manifest/tranradionet-default.xml
-vendor/etc/vintf/manifest/vendor.mediatek.hardware.paytrigger@1.0-service.xml
 vendor/etc/vintf/manifest/vendor.mediatek.hardware.tranHwInfo@1.0.xml
 vendor/etc/vintf/manifest/vendor.transsion.hardware.trancam.trancamserver@1.0.xml
 vendor/etc/vintf/manifest/vendor.transsion.hardware.tranfacaidl-service.xml
