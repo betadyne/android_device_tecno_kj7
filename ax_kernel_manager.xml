@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: AxionOS
+  SPDX-License-Identifier: Apache-2.0
+
+  Kernel Manager configuration
+
+  Device: TECNO Spark 20 Pro+ (kj7)
+  SoC: MediaTek Helio G99 Ultimate (mt6789)
+
+    policy0 (cpu0-5, 6x Cortex-A55): 500 MHz - 2000 MHz
+    policy6 (cpu6-7, 2x Cortex-A76): 725 MHz - 2200 MHz
+    GPU (Mali-G57 MC2, 13000000.mali): 390 MHz - 1100 MHz
+-->
+<kernel-manager>
+    <cpu
+        id="little"
+        group="Little CPU"
+        minId="axion_min_freq"
+        maxId="axion_max_freq"
+        governorId="little_cpu_governor"
+        minNode="/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq"
+        maxNode="/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq"
+        availablePath="/sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies"
+        governorNode="/sys/devices/system/cpu/cpufreq/policy0/scaling_governor"
+        governorAvailablePath="/sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors" />
+
+    <cpu
+        id="big"
+        group="Big CPU"
+        minId="axion_min_freq_big"
+        maxId="axion_max_freq_big"
+        governorId="big_cpu_governor"
+        minNode="/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq"
+        maxNode="/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq"
+        availablePath="/sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies"
+        governorNode="/sys/devices/system/cpu/cpufreq/policy6/scaling_governor"
+        governorAvailablePath="/sys/devices/system/cpu/cpufreq/policy6/scaling_available_governors" />
+
+    <gpu
+        node="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali"
+        minNode="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/min_freq"
+        maxNode="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/max_freq"
+        currentNode="/sys/devices/platform/soc/13000000.mali/devfreq/13000000.mali/cur_freq"
+        usageNode="/sys/module/ged/parameters/gpu_loading"
+        frequencyMultiplier="1000"
+        values="390000,415000,441000,467000,493000,519000,545000,570000,596000,622000,648000,674000,700000,711000,722000,733000,745000,756000,767000,778000,790000,801000,812000,823000,835000,846000,857000,868000,880000,893000,907000,921000,935000,948000,962000,976000,990000,1003000,1017000,1031000,1045000,1058000,1072000,1086000,1100000" />
+</kernel-manager>
