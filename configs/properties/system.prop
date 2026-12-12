@@ -11,3 +11,9 @@ dalvik.vm.dex2oat64.enabled=true
 # Window Blur (can be removed if it causes UI lag on Mali-G57)
 ro.surface_flinger.supports_background_blur=1
 ro.sf.blurs_are_expensive=1
+
+# SurfaceFlinger (system-owned default_prop, must not be set by vendor_init)
+ro.surface_flinger.max_acquired_buffers=3
+
+# UI (Material 3 Expressive, system-owned default_prop)
+is_expressive_design_enabled=true
