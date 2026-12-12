@@ -63,7 +63,7 @@ Device tree for building **LineageOS 23.2 (Android 16, `BP4A`)** on the **TECNO 
 - **In-display optical Fingerprint (FOD / UDFPS)** not yet supported
 - **Face Unlock** not included in upstream LineageOS
 - **Stock `5.10.237` GKI kernel limitation**: requires custom GKI kernel with `CLOSE_RANGE_CLOEXEC` and `epoll_pwait2` for SIM hotspot and zero `BLASTBufferQueue` spam
-- **SELinux** currently set to `permissive` during bring-up
+- **Third-party Zygisk modules in Enforcing mode**: modules that open `/data/adb/modules/*` directly from `zygote` (such as `hma_oss_zygisk`) need their own module `sepolicy.rule` under SELinux Enforcing
 
 ---
 

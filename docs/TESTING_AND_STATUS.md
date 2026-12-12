@@ -23,6 +23,7 @@ This document records direct physical-device test results on **TECNO Spark 20 Pr
 | **Media** | Audio (speaker & microphone) | **VERIFIED** | Fixed via `libalsautils-v31` + `libtinyxml2-v34` ELF patches and `/data/vendor/audiohal` init mkdir. |
 | **Performance** | Power HAL (`pixel-libperfmgr`) + ADPF | **VERIFIED** | Rewritten `powerhint.json` for real MT6789 `sugov_ext` + `13000000.mali` + A16 `AdpfConfig`; live `HintManager Running: true` (`16 Nodes`, `2 AdpfConfigs`, `31 actions`). |
 | **Performance** | Zero `BLASTBufferQueue` `errno=38` spam | **VERIFIED** | Dropped from 38,939 errors/sec on stock `5.10.237` to `0` under Aetherium `5.10.269` (native `epoll_pwait2`). |
+| **SELinux** | Enforcing policy & cmdline | **PORTED (READY FOR BUILD)** | Full vendor SELinux policy ported from live `setenforce 1` Stage 1 verification on `axion-23.2`; `androidboot.selinux=permissive` removed from `BoardConfig.mk` and `ro.vendor.mtk_nn_baseline_support=1` enabled (pending next full VPS rebuild). |
 | **Biometrics** | In-Display Optical Fingerprint (FOD) | **NOT WORKING** | Goodix/Silead HIDL 2.1 optical FOD not yet implemented (known KJ7 community limitation). |
 | **Biometrics** | Face Unlock | **N/A** | Not included in upstream LineageOS (verified working on `axion-23.2`). |
 | **NFC** | NFC (ST21NFC) | **NOT WORKING** | Known issue across KJ7 custom ROMs; 5 NFC permission XMLs and `android.hardware.nfc@1.2-service-st` are present. |

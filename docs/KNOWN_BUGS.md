@@ -49,10 +49,10 @@ This list tracks all confirmed issues observed during physical testing on **TECN
 
 ---
 
-## 6. SELinux Permissive
+## 6. SELinux Enforcing & Third-Party Zygisk Modules
 
-- **Current State:** `BoardConfig.mk` sets `androidboot.selinux=permissive` while bringing up MediaTek/Transsion Android 12 vendor blobs on Android 16.
-- **Status:** Enforcing policy audit is deferred until all target HALs stabilize.
+- **ROM SELinux Status:** Full vendor SELinux policies (domain transitions for all Transsion HALs/daemons including `hal_light_default`, `hal_trancam_default`, `hal_fingerprint_default`, `vendor_transsion_daemon`, plus camera, audio, sensors, GPU boost, PQ, `fsck` `tranfs`, and `vendor_public_prop` camera properties) were ported from live Stage 1 `Enforcing` verification on `axion-23.2`, and `androidboot.selinux=permissive` has been removed from `BoardConfig.mk` (ready for next full build).
+- **Third-Party Module Caveat (`hma_oss_zygisk`):** Under SELinux Enforcing, third-party Zygisk modules that open `/data/adb/modules/*` (`adb_data_file`) from `zygote64` can cause newly forked apps to `SIGABRT`. Fix at the module level via the module's own `sepolicy.rule` or disable the module, never in ROM sepolicy.
 
 ---
 
