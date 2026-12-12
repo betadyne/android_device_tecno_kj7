@@ -1,0 +1,2 @@
+# ST21NFC firmware updater
+r_dir_file(stflashtool, sysfs_soc)
