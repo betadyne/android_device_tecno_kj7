@@ -1,20 +1,53 @@
 # Latency
 /dev/cpu_dma_latency                                                                                    u:object_r:latency_device:s0
 
+# Devices (KJ7)
+/dev/elliptic0                                                                                          u:object_r:elliptic_device:s0
+/dev/silead_fp                                                                                          u:object_r:silead_fpd_device:s0
+/dev/tranlog.*                                                                                          u:object_r:tranlog_device:s0
+/dev/tnek                                                                                               u:object_r:tranlog_device:s0
+
+# Block devices
+/dev/block/by-name/tranfs                                                                               u:object_r:tranfs_block_device:s0
+/dev/block/platform/soc/11270000\.ufshci/by-name/tranfs                                                 u:object_r:tranfs_block_device:s0
+
 # Power
-/vendor/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr                                    u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr                                       u:object_r:hal_power_default_exec:s0
 
-# NFC
-
-# Camera
-/mnt/vendor/persist/camera(/.*)?                                                                       u:object_r:camera_persist_file:s0
-/data/vendor/camera(/.*)?                                                                              u:object_r:vendor_camera_data_file:s0
+# Lights (Transsion AIDL Lights HAL)
+/vendor/bin/hw/android\.hardware\.lights-service\.transsion                                             u:object_r:hal_light_default_exec:s0
 
 # Fingerprint
-/data/vendor/goodix(/.*)?                                                                              u:object_r:vendor_fingerprint_data_file:s0
-/data/vendor/fpsensor(/.*)?                                                                            u:object_r:vendor_fingerprint_data_file:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service-mediatek                         u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/vendor\.silead\.hardware\.fingerprintext@1\.0-service                                    u:object_r:hal_fingerprint_default_exec:s0
+/data/vendor/goodix(/.*)?                                                                               u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/fpsensor(/.*)?                                                                             u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/tran_fp(/.*)?                                                                              u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/silead(/.*)?                                                                               u:object_r:silead_fpd_data_file:s0
 
-# Sensors
-/(vendor|system/vendor)/bin/hw/android\.hardware\.sensors@2\.1-service\.kj7-multihal                  u:object_r:hal_sensors_default_exec:s0
+# Camera
+/vendor/bin/hw/vendor\.transsion\.hardware\.trancam\.trancamserver@1\.0-service                         u:object_r:hal_trancam_default_exec:s0
+/mnt/vendor/persist/camera(/.*)?                                                                        u:object_r:camera_persist_file:s0
+/data/vendor/camera(/.*)?                                                                               u:object_r:vendor_camera_data_file:s0
+/data/vendor/camera_watermark(/.*)?                                                                     u:object_r:vendor_camera_data_file:s0
 
-# Widevine
+# Transsion vendor daemons (prevent running in u:r:init:s0)
+/vendor/bin/hw/vendor\.mediatek\.hardware\.tranHwInfo@1\.0-service                                      u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/vendor\.transsion\.hardware\.tranfacaidl-service                                         u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/vendor\.transsion\.hardware\.security\.hap@1\.0-service                                  u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/vendor\.storage@1\.0-service                                                             u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/vendor\.tne@1\.0-service                                                                 u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/vendor\.transsion\.performance\.sched@1\.0-service                                       u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/trandatacenter                                                                           u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/hw/tranradionet                                                                             u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/tranlog                                                                                     u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/tranlogconfig                                                                               u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/tran_ihh                                                                                    u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/tran_ihh_cloudctl                                                                           u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/storage_feature_cloudctl                                                                    u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/iomanager                                                                                   u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/tran_tinymix                                                                                u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/chg_sence                                                                                   u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/get_ufs_error                                                                               u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/init\.spd_cpu_set\.sh                                                                       u:object_r:vendor_transsion_daemon_exec:s0
+/vendor/bin/kmsetkey_ca\.trustonic                                                                      u:object_r:vendor_transsion_daemon_exec:s0

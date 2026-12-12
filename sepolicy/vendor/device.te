@@ -1,1 +1,4 @@
 type silead_fpd_device, dev_type;
+type elliptic_device, dev_type;
+type tranlog_device, dev_type;
+type tranfs_block_device, dev_type;

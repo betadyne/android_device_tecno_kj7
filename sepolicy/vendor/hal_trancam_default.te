@@ -1,0 +1,15 @@
+# Transsion camera helper HIDL service (trancamserver)
+type hal_trancam_default, domain;
+type hal_trancam_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_trancam_default)
+
+hwbinder_use(hal_trancam_default)
+get_prop(hal_trancam_default, hwservicemanager_prop)
+add_hwservice(hal_trancam_default, hal_trancam_hwservice)
+allow hal_trancam_default hidl_base_hwservice:hwservice_manager add;
+
+get_prop(hal_trancam_default, vendor_camera_prop)
+allow hal_trancam_default tranlog_device:chr_file rw_file_perms;
+
+binder_call(hal_trancam_default, mtk_hal_camera)
