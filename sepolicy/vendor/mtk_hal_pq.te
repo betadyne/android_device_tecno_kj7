@@ -1,0 +1,4 @@
+# Display PQ panel calibration & LCM name
+allow mtk_hal_pq mnt_vendor_file:dir search;
+r_dir_file(mtk_hal_pq, persist_data_file)
+r_dir_file(mtk_hal_pq, sysfs_tran_display)

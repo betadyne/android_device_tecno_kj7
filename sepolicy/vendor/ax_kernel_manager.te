@@ -1,0 +1,12 @@
+# Ax Kernel Manager & Ax Diagnostics GPU/GED access on MT6789
+allow system_server sysfs_mtk_gpufreq:dir { getattr search open read };
+allow system_server sysfs_mtk_gpufreq:file rw_file_perms;
+allow system_server sysfs_mtk_gpufreq:lnk_file rw_file_perms;
+
+allow system_server sysfs_ged:dir r_dir_perms;
+allow system_server sysfs_ged:file r_file_perms;
+
+allow ax_diagnostics sysfs_mtk_gpufreq:dir r_dir_perms;
+allow ax_diagnostics sysfs_mtk_gpufreq:file r_file_perms;
+allow ax_diagnostics sysfs_ged:dir r_dir_perms;
+allow ax_diagnostics sysfs_ged:file r_file_perms;

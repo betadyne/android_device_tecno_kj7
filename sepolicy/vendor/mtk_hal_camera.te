@@ -5,5 +5,18 @@ allow mtk_hal_camera vendor_camera_data_file:dir create_dir_perms;
 allow mtk_hal_camera persist_data_file:dir search;
 allow mtk_hal_camera camera_persist_file:dir search;
 
+# Torch & Transsion camera battery throttle sysfs
+allow mtk_hal_camera sysfs_tran_torch:dir r_dir_perms;
+allow mtk_hal_camera sysfs_tran_torch:file rw_file_perms;
+allow mtk_hal_camera sysfs_tran_battery:dir r_dir_perms;
+allow mtk_hal_camera sysfs_tran_battery:file rw_file_perms;
+
+# Transsion log char device
+allow mtk_hal_camera tranlog_device:chr_file rw_file_perms;
+
+# Transsion trancamserver HIDL communication
+allow mtk_hal_camera hal_trancam_hwservice:hwservice_manager find;
+binder_call(mtk_hal_camera, hal_trancam_default)
+
 get_prop(mtk_hal_camera, vendor_camera_prop)
 set_prop(mtk_hal_camera, vendor_camera_prop)
