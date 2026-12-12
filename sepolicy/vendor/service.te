@@ -1,0 +1,2 @@
+# Transsion AIDL services
+type hal_transsion_service, hal_service_type, service_manager_type;

@@ -1,0 +1,30 @@
+# Confined vendor domain for Transsion auxiliary HALs and daemons
+type vendor_transsion_daemon, domain;
+type vendor_transsion_daemon_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_transsion_daemon)
+
+hwbinder_use(vendor_transsion_daemon)
+vndbinder_use(vendor_transsion_daemon)
+get_prop(vendor_transsion_daemon, hwservicemanager_prop)
+add_hwservice(vendor_transsion_daemon, hal_transsion_hwservice)
+allow vendor_transsion_daemon hidl_base_hwservice:hwservice_manager add;
+
+# Shell/toolbox helper execution (init.spd_cpu_set.sh)
+allow vendor_transsion_daemon vendor_shell_exec:file rx_file_perms;
+allow vendor_transsion_daemon vendor_toolbox_exec:file rx_file_perms;
+
+# Audio mixer helper (tran_tinymix)
+allow vendor_transsion_daemon audio_device:dir r_dir_perms;
+allow vendor_transsion_daemon audio_device:chr_file rw_file_perms;
+
+# Transsion log & proc nodes
+allow vendor_transsion_daemon tranlog_device:chr_file rw_file_perms;
+allow vendor_transsion_daemon proc_tran_ihh:dir r_dir_perms;
+allow vendor_transsion_daemon proc_tran_ihh:file rw_file_perms;
+allow vendor_transsion_daemon proc_cmdline:file r_file_perms;
+r_dir_file(vendor_transsion_daemon, sysfs_batteryinfo)
+
+# Netlink sockets used by vendor daemons
+allow vendor_transsion_daemon self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow vendor_transsion_daemon self:netlink_socket create_socket_perms_no_ioctl;

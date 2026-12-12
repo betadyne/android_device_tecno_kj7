@@ -1,5 +1,6 @@
 # Fingerprint
 vendor.silead.hardware.fingerprintext::ISileadFingerprint                     u:object_r:hal_fingerprint_hwservice:s0
+vendor.mediatek.hardware.biometrics.fingerprint::ITranBiometricsFingerprint   u:object_r:hal_fingerprint_hwservice:s0
 com.fingerprints.extension::IFingerprintEngineering                           u:object_r:hal_fingerprint_hwservice:s0
 com.fingerprints.extension::IFingerprintSensorTest                            u:object_r:hal_fingerprint_hwservice:s0
 com.fingerprints.extension::IFingerprintNavigation                            u:object_r:hal_fingerprint_hwservice:s0
@@ -10,3 +11,14 @@ vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemon       u:
 vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemonExt    u:object_r:hal_fingerprint_hwservice:s0
 vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint               u:object_r:hal_fingerprint_hwservice:s0
 vendor.xiaomi.hardware.fx.tunnel::IMiFxTunnel                                 u:object_r:vendor_hal_fingerprint_hwservice_xiaomi:s0
+
+# Transsion camera & vendor services
+vendor.transsion.hardware.trancam.trancamserver::ITrancamserver               u:object_r:hal_trancam_hwservice:s0
+vendor.mediatek.hardware.tranHwInfo::ITranHwInfo                              u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.security.hap::IHap                                  u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.tne.tneengine::ITne                                 u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.trandatacenter::ITranDataCenter                     u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.tranlog::ITranLog                                   u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.tranlogconfig::ITranLogConfig                       u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.hardware.transtorage.storage::IStorage                       u:object_r:hal_transsion_hwservice:s0
+vendor.transsion.performance.sched::ITransSched                               u:object_r:hal_transsion_hwservice:s0

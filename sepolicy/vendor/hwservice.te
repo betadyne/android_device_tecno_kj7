@@ -1,2 +1,6 @@
 # Fingerprint
 type vendor_hal_fingerprint_hwservice_xiaomi, hwservice_manager_type;
+
+# Transsion HALs
+type hal_trancam_hwservice, hwservice_manager_type;
+type hal_transsion_hwservice, hwservice_manager_type;

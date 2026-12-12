@@ -1,0 +1,2 @@
+vendor.transsion.hardware.tranfacaidl.ITranfacAidl/default                    u:object_r:hal_transsion_service:s0
+vendor.transsion.hardware.trannet.ITranNet/default                            u:object_r:hal_transsion_service:s0

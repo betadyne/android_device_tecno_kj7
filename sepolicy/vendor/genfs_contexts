@@ -1,36 +1,31 @@
 # Extcon
 genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.0/name u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.1/name u:object_r:sysfs_extcon:s0
-
-# Fingerprint
-genfscon sysfs /devices/platform/11012000.spi2/spi_master/spi2/spi2.0/clk_enable u:object_r:sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/11012000.spi2/spi_master/spi2/spi2.0/wakeup_enable u:object_r:sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/11012000.spi2/spi_master/spi2/spi2.0/irq u:object_r:sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/11012000.spi2/spi_master/spi2/spi2.0/authen_fd/performance u:object_r:sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/11012000.spi2/spi_master/spi2/spi2.0/modalias u:object_r:sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/fingerprint u:object_r:sysfs_fingerprint:s0
-
-# Health
-genfscon sysfs /devices/platform/mt_charger/power_supply/ac u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/battery/power_supply/battery u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/mt_charger/power_supply/usb u:object_r:sysfs_batteryinfo:s0
-
-# Power
-
-# Touchpanel
-genfscon sysfs /touchpanel u:object_r:sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/extcon_usb/wakeup u:object_r:sysfs_wakeup:s0
 
 # Wakeup (https://lkml.org/lkml/2019/8/6/1275)
-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0                               
-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0                            
-genfscon sysfs /devices/platform/10238000.gce/wakeup u:object_r:sysfs_wakeup:s0                     
-genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-004e/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0                                       
-genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-004e/wakeup u:object_r:sysfs_wakeup:s0       
-genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-006a/power_supply/sc-charger/wakeup u:object_r:sysfs_wakeup:s0                                 
-genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-006a/wakeup u:object_r:sysfs_wakeup:s0       
+genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/10238000.gce/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-004e/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-004e/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-006a/power_supply/sc-charger/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1100d000.i2c6/i2c-6/6-006a/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1100f000.i2c3/i2c-3/3-0028/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/15020000.imgsys_config/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/odm/odm:tran_auto_test/power_supply/tran-auto-test/wakeup28 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/input/input4/wakeup249 u:object_r:sysfs_wakeup:s0
 
-# Axion perf tuning
+# GPU boost (MT6789 Mali-G57 MC2)
+genfscon sysfs /devices/platform/soc/13000000.mali u:object_r:sysfs_mtk_gpufreq:s0
 
-# Axion GPU boost
+# Camera torch & battery thermal throttle nodes
+genfscon sysfs /devices/virtual/torch u:object_r:sysfs_tran_torch:s0
+genfscon sysfs /devices/virtual/sub_torch u:object_r:sysfs_tran_torch:s0
+genfscon sysfs /devices/platform/odm/odm:tran_battery u:object_r:sysfs_tran_battery:s0
+
+# Display PQ LCM panel name
+genfscon sysfs /kernel/tran_display u:object_r:sysfs_tran_display:s0
+
+# Transsion IHH proc entry
+genfscon proc /tran_flash_error_record u:object_r:proc_tran_ihh:s0
