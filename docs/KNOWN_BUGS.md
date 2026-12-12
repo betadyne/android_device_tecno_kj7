@@ -40,10 +40,10 @@ This list tracks all confirmed issues observed during direct physical testing on
 
 ---
 
-## 5. SELinux Permissive
+## 5. SELinux Enforcing & Third-Party Zygisk Modules
 
-- **Current State:** `BoardConfig.mk` sets `androidboot.selinux=permissive` during bring-up of MediaTek/Transsion Android 12 vendor blobs on Android 16.
-- **Status:** Enforcing policy audit is deferred until all target HALs stabilize.
+- **ROM SELinux Status:** Stage 1 vendor sepolicy was live-verified in `Enforcing` mode (`setenforce 1`) with 0 vendor services remaining in `u:r:init:s0`, verified hardware brightness scaling (`29 -> 79 -> 239 -> 29`), Vibrator, Power HAL + GPU boost, Thermal, Sensors, Audio, Storage, Hotspot, and Shopee camera working. Stage 2 removes `androidboot.selinux=permissive` from `BoardConfig.mk` (pending next full VPS rebuild).
+- **Third-Party Module Caveat (`hma_oss_zygisk`):** During live `Enforcing` testing, the third-party Zygisk module `/data/adb/modules/hma_oss_zygisk` triggered `SIGABRT` in `zygote64` when forking apps (`ReSukiSU`, `GCam`, `com.android.bluetooth`) because `zygote` is denied `read` on `adb_data_file` directories under AOSP SELinux. Fix at the module level (disable `hma_oss_zygisk` or add `allow zygote adb_data_file dir { read open search getattr }` to the module's `sepolicy.rule`), never in ROM sepolicy.
 
 ---
 

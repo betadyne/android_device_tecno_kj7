@@ -26,7 +26,8 @@ This document records direct physical-device test results on **TECNO Spark 20 Pr
 | **Storage / USB** | USB MTP File Transfer | **VERIFIED** | LineageOS AIDL `usb.gadget-service.mediatek` + `musb-hdrc` works cleanly with PC. |
 | **Media** | Camera (rear & front) | **VERIFIED** | Working cleanly with zero `cameraserver` hang. |
 | **Media** | Audio (speaker & microphone) | **VERIFIED** | Working cleanly (`libalsautils-v31` + `libtinyxml2-v34` + `/data/vendor/audiohal`). |
-| **Performance** | Power HAL (`pixel-libperfmgr`) + ADPF | **VERIFIED** | Active (`persist.sys.ax_disable_pwrhal=false`, `PERF_DEFAULT_GOV := sugov_ext`). |
+| **Performance** | Power HAL (`pixel-libperfmgr`) + ADPF | **VERIFIED** | Active (`persist.sys.ax_disable_pwrhal=false`, `PERF_DEFAULT_GOV := sugov_ext`); GPU boost verified with 0 AVC in live Enforcing. |
+| **SELinux** | Enforcing Stage 1 (live `setenforce 1`) | **VERIFIED (STAGE 1)** | 0 vendor processes in `u:r:init:s0`; live `Enforcing` verified on hardware brightness (`29 -> 79 -> 239 -> 29`), Vibrator, Shopee camera, Power HAL, Thermal, Sensors, Audio, Storage, Hotspot, Display PQ, and NFC. Stage 2 removes `androidboot.selinux=permissive` in `BoardConfig.mk` (ready for next VPS build). |
 | **Biometrics** | In-Display Optical Fingerprint (FOD) | **NOT WORKING** | Goodix/Silead HIDL 2.1 optical FOD not yet implemented (known KJ7 community limitation). |
 | **NFC** | NFC (ST21NFC) | **NOT WORKING** | Known issue across KJ7 custom ROMs; `android.hardware.nfc@1.2-service-st` and permission XMLs are present. |
 

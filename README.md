@@ -58,8 +58,10 @@ Device tree for building **AxionOS 2.9 NOESIS (Android 16, `BP4A`, `lineage-23.2
   - `ax_perf_thermal.xml` (MT6789 16-level CPU frequency ladder)
   - `ax_init_kj7.rc` (`post-fs-data` `chown`/`chmod` for CPU/GPU sysfs nodes)
 - **UI & Material 3 Expressive:**
-  - `is_expressive_design_enabled=true` in `configs/properties/vendor.prop`
-  - `ro.surface_flinger.supports_background_blur=1` and `ro.sf.blurs_are_expensive=1` in `configs/properties/system.prop`
+  - `is_expressive_design_enabled=true`, `ro.surface_flinger.max_acquired_buffers=3`, `ro.surface_flinger.supports_background_blur=1`, and `ro.sf.blurs_are_expensive=1` in `configs/properties/system.prop`
+- **SELinux Enforcing & NNAPI:**
+  - Full SELinux Enforcing (`androidboot.selinux=permissive` removed from `BoardConfig.mk`), with complete domain transitions for all Transsion HALs (`hal_light_default`, `hal_trancam_default`, `hal_fingerprint_default`, `vendor_transsion_daemon`), MT6789 Mali-G57 GPU/GED rules for Power HAL and Ax Kernel Manager, Camera/Audio/Sensors/PQ/fsck `tranfs` rules, and `vendor_public_prop` camera property access
+  - `ro.vendor.mtk_nn_baseline_support=1` in `configs/properties/vendor.prop` to enable `neuralnetworks_hal_service_shim_mtk`
 
 ---
 
@@ -82,7 +84,7 @@ Device tree for building **AxionOS 2.9 NOESIS (Android 16, `BP4A`, `lineage-23.2
 - **In-display optical Fingerprint (FOD / UDFPS)** not yet implemented
 - **Quick Settings Window Blur** shows a mild perceived refresh rate drop when expanded (tolerable; can be disabled in Accessibility or Developer Options)
 - **Stock `5.10.237` GKI kernel limitation**: flash Aetherium 4.5C (`5.10.269`) or equivalent GKI kernel with `CLOSE_RANGE_CLOEXEC` and `epoll_pwait2`
-- **SELinux** currently set to `permissive` during bring-up
+- **Third-party Zygisk modules in Enforcing mode**: modules that open `/data/adb/modules/*` directly from `zygote` (such as `hma_oss_zygisk`) require their own module `sepolicy.rule` under Enforcing mode
 
 ---
 
